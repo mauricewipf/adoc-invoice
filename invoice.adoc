@@ -1,0 +1,104 @@
+= Invoice
+:doctype: letter
+:lang: en
+:last-update-label!:
+
+// Company Info (Sender)
+:company_name: Crestline Software Consulting Ltd.
+:company_street: 14 Winslow Terrace
+:company_city: Bristol BS3 2HT
+:company_email: invoices@crestlinesoft.co.uk
+:company_phone: +44 117 496 2083
+:company_web: www.crestlinesoft.co.uk
+:company_tax_id: 591 8374 02
+:company_vat_id: GB 417 2938 56
+:bank_name: Meridian Trust Bank PLC
+:bank_sort_code: 30-71-42
+:bank_iban: GB64 MTRB 3071 4220 8395 17
+:bank_bic: MTRBGB2L
+:bank_holder: Crestline Software Consulting Ltd.
+
+// Customer Info (Recipient)
+:customer_name: Halford & Mercer Engineering Group
+:customer_street: Broadgate House, 7 Eldon Square
+:customer_city: Newcastle upon Tyne NE1 7JB
+
+// Invoice Info
+:invoice_number: INV-2026-003
+:invoice_date: February 15, 2026
+:due_date: March 17, 2026
+:description: Service period: January 1 – January 31, 2026
+
+// Line Item 1
+:item1_desc: Senior Full-Stack Developer (Consulting)
+:item1_details: Purchase Order: PO-2026-0041 / Project: Customer Portal Redesign
+:item1_qty: 96
+:item1_price: 135.00
+:item1_total: {calc:96*135.00}
+
+// Line Item 2
+:item2_desc: UX/UI Design & Prototyping (Consulting)
+:item2_details: Purchase Order: PO-2026-0041 / Project: Customer Portal Redesign
+:item2_qty: 24.5
+:item2_price: 110.00
+:item2_total: {calc:24.5*110.00}
+
+// Calculations
+:subtotal: {calc:12960.00+2695.00}
+:vat_rate: 0.20
+:vat_amount: {calc:15655.00*0.20}
+:total: {calc:15655.00+3131.00}
+
+[cols="2,2",frame=none,grid=none]
+|===
+
+a|*{customer_name}* +
+{customer_street} +
+{customer_city}
+
+a|[.text-right]
+{company_name} +
+{company_street} +
+{company_city} +
+{company_email} +
+{company_phone}
+
+|===
+
+'''
+Invoice Date: {invoice_date} +
+Invoice No. {invoice_number} +
+Due Date: *{due_date}*
+
+{description}
+
+'''
+
+[cols="4,1,1,1,1"]
+|===
+|*Description* |*Qty* |*Unit* |*Rate* |*Amount*
+
+a|{item1_desc} +
+{item1_details}
+|{item1_qty} |Hour(s) |£{item1_price} |£{item1_total}
+
+a|{item2_desc} +
+{item2_details}
+|{item2_qty} |Hour(s) |£{item2_price} |£{item2_total}
+|===
+
+[cols=">3,>1",frame=none,grid=none,%autowidth.stretch]
+|===
+|Subtotal (excl. VAT) |£{subtotal}
+|VAT 20% on £{subtotal} |£{vat_amount}
+|*Total £* |*£{total}*
+|===
+
+---
+
+[.text-center]
+--
+Website: {company_web} | Tax Ref: {company_tax_id} | VAT No.: {company_vat_id}
+
+Bank: {bank_name} | IBAN: {bank_iban} | BIC: {bank_bic}
+--
